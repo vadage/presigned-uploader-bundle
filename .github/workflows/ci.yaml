@@ -56,7 +56,8 @@ jobs:
           dependency-versions: ${{ matrix.dependencies }}
           # FrameworkBundle before 7.4.19 / 8.1.7 rejects the explicit "remote-event" option the test kernel needs
           # (it is a dev dependency here, so not enabled automatically). Applications are not affected.
-          composer-options: ${{ matrix.dependencies == 'lowest' && '--with=symfony/framework-bundle:^7.4.19' || '' }}
+          # api-platform/state 4.4.9 calls Link::withValue(), which api-platform/metadata only has since 4.4.9.
+          composer-options: ${{ matrix.dependencies == 'lowest' && '--with=symfony/framework-bundle:^7.4.19 --with=api-platform/metadata:^4.4.9' || '' }}
       - run: vendor/bin/phpunit
 
   javascript:

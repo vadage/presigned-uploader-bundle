@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\Concat\DirnameDirConcatStringToDirectStringPathRector;
-use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\Config\RectorConfig;
-use Rector\CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector;
+use Rector\Doctrine\Collection31\Rector\MethodCall\CriteriaOrderToSortDirectionRector;
+use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 
 return RectorConfig::configure()
     ->withPaths([__DIR__.'/src', __DIR__.'/config', __DIR__.'/tests'])
@@ -19,9 +19,9 @@ return RectorConfig::configure()
     ->withSkip([
         __DIR__.'/tests/App/config',
         // "null === $x" reads better than "!$x instanceof \Fully\Qualified\Name".
-        FlipTypeControlToUseExclusiveTypeRector::class,
-        // Pure private helpers may stay static.
-        LocallyCalledStaticMethodToNonStaticRector::class,
+        ExplicitNullableObjectInstanceRector::class,
+        // \SortDirection needs a newer doctrine/collections than the oldest supported one.
+        CriteriaOrderToSortDirectionRector::class,
         // dirname(__DIR__) keeps paths free of "..".
         DirnameDirConcatStringToDirectStringPathRector::class,
     ]);
