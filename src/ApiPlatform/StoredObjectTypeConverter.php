@@ -22,6 +22,9 @@ final readonly class StoredObjectTypeConverter implements TypeConverterInterface
     ) {
     }
 
+    /**
+     * @param Type<mixed> $type
+     */
     public function convertPhpType(Type $type, bool $input, Operation $rootOperation, string $resourceClass, string $rootResource, ?string $property, int $depth): GraphQLType|string|null
     {
         if (!StoredObjectPropertyMetadataFactory::isStoredObject($type)) {

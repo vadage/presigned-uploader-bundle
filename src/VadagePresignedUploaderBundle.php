@@ -194,7 +194,7 @@ final class VadagePresignedUploaderBundle extends AbstractBundle
         $secrets = [];
         foreach ($builder->getExtensionConfig($this->extensionAlias) as $config) {
             foreach (self::WEBHOOK_TYPES as $provider => $type) {
-                $webhook = $config['webhook'] ?? null;
+                $webhook = \is_array($config) ? $config['webhook'] ?? null : null;
                 if (\is_array($webhook) && \is_array($webhook[$provider] ?? null) && isset($webhook[$provider]['secret'])) {
                     $secrets[$provider] = $webhook[$provider]['secret'];
                 }
@@ -319,7 +319,7 @@ final class VadagePresignedUploaderBundle extends AbstractBundle
     private function pendingUploadOption(ContainerBuilder $builder, string $option, ?string $default): ?string
     {
         foreach ($builder->getExtensionConfig($this->extensionAlias) as $config) {
-            $pendingUpload = $config['pending_upload'] ?? null;
+            $pendingUpload = \is_array($config) ? $config['pending_upload'] ?? null : null;
             if (\is_array($pendingUpload) && \is_string($pendingUpload[$option] ?? null)) {
                 $default = $pendingUpload[$option];
             }
@@ -338,7 +338,7 @@ final class VadagePresignedUploaderBundle extends AbstractBundle
     {
         $default = $first = null;
         foreach ($builder->getExtensionConfig('doctrine') as $config) {
-            $orm = $config['orm'] ?? null;
+            $orm = \is_array($config) ? $config['orm'] ?? null : null;
             if (!\is_array($orm)) {
                 continue;
             }

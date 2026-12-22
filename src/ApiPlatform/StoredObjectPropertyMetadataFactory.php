@@ -57,6 +57,9 @@ final readonly class StoredObjectPropertyMetadataFactory implements PropertyMeta
         ]);
     }
 
+    /**
+     * @param Type<mixed> $type
+     */
     public static function isStoredObject(Type $type): bool
     {
         return $type->isSatisfiedBy(static fn (Type $type): bool => $type instanceof ObjectType && is_a($type->getClassName(), StoredObject::class, true));
