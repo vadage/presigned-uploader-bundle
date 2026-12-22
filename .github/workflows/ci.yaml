@@ -38,7 +38,7 @@ jobs:
           - { php: '8.4', dependencies: highest, database: postgres }
           - { php: '8.5', dependencies: highest, database: sqlite }
     env:
-      DATABASE_URL: ${{ matrix.database == 'mysql' && 'mysql://test:test@127.0.0.1:3307/test?serverVersion=9.7' || matrix.database == 'postgres' && 'postgresql://test:test@127.0.0.1:5433/test?serverVersion=18' || '' }}
+      DATABASE_URL: ${{ matrix.database == 'mysql' && 'mysql://test:test@127.0.0.1:3307/test?serverVersion=9.7' || matrix.database == 'postgres' && 'postgresql://test:test@127.0.0.1:5433/test?serverVersion=19' || '' }}
       # Read by symfony/flex: limits symfony/* packages to this version.
       SYMFONY_REQUIRE: ${{ matrix.symfony }}
     steps:

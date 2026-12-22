@@ -29,7 +29,7 @@ composer test                       # PHPUnit; Doctrine tests use SQLite (pdo_sq
 # or in the php container, against each database:
 docker compose run --rm php vendor/bin/phpunit
 docker compose run --rm -e DATABASE_URL='mysql://test:test@127.0.0.1:3307/test?serverVersion=9.7' php vendor/bin/phpunit
-docker compose run --rm -e DATABASE_URL='postgresql://test:test@127.0.0.1:5433/test?serverVersion=18' php vendor/bin/phpunit
+docker compose run --rm -e DATABASE_URL='postgresql://test:test@127.0.0.1:5433/test?serverVersion=19' php vendor/bin/phpunit
 ```
 
 The tests expect SeaweedFS at `http://127.0.0.1:8333`; set `SEAWEEDFS_ENDPOINT` to use another address.
