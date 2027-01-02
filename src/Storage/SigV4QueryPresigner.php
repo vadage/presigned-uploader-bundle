@@ -69,7 +69,7 @@ final class SigV4QueryPresigner
             strtoupper($method),
             $path,
             $canonicalQuery,
-            implode('', array_map(static fn (string $k, string $v): string => $k.':'.$v."\n", array_keys($canonicalHeaders), $canonicalHeaders)),
+            implode('', \array_map(static fn (string $k, string $v): string => $k.':'.$v."\n", array_keys($canonicalHeaders), $canonicalHeaders)),
             $signedHeaders,
             'UNSIGNED-PAYLOAD',
         ]);
@@ -96,6 +96,6 @@ final class SigV4QueryPresigner
         }
         ksort($encoded, \SORT_STRING);
 
-        return implode('&', array_map(static fn (string $k, string $v): string => $k.'='.$v, array_keys($encoded), $encoded));
+        return implode('&', \array_map(static fn (string $k, string $v): string => $k.'='.$v, array_keys($encoded), $encoded));
     }
 }

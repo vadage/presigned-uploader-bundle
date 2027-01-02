@@ -41,7 +41,7 @@ final readonly class DoctrinePendingUploadRepository implements PendingUploadRep
         }
 
         return $this->em(PendingUpload::class)->getRepository(PendingUpload::class)->findOneBy([
-            'locationHash' => array_map(static fn (string $storage): string => PendingUpload::locationHash($storage, $key), $storages),
+            'locationHash' => \array_map(static fn (string $storage): string => PendingUpload::locationHash($storage, $key), $storages),
         ]);
     }
 
@@ -54,7 +54,7 @@ final readonly class DoctrinePendingUploadRepository implements PendingUploadRep
             ->andWhere('u.state IN (:from)')
             ->setParameter('to', $to->value)
             ->setParameter('id', $upload->getId(), 'uuid')
-            ->setParameter('from', array_map(static fn (UploadState $s): string => $s->value, $from));
+            ->setParameter('from', \array_map(static fn (UploadState $s): string => $s->value, $from));
         if (UploadState::Verified === $to) {
             $qb->set('u.verifiedAt', ':at')->setParameter('at', $at, 'datetime_immutable');
         } elseif (UploadState::Claiming === $to) {

@@ -163,6 +163,6 @@ final readonly class S3Storage implements ObjectStoreInterface
 
     private static function encodeKey(string $key): string
     {
-        return implode('/', array_map(rawurlencode(...), explode('/', $key)));
+        return implode('/', \array_map(rawurlencode(...), explode('/', $key)));
     }
 }

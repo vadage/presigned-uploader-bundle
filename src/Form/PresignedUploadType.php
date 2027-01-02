@@ -164,7 +164,7 @@ final class PresignedUploadType extends AbstractType
                 if (null !== $constraint->maxSize) {
                     $maxSize = min($maxSize ?? $constraint->maxSize, $constraint->maxSize);
                 }
-                array_push($accept, ...$constraint->mimeTypes, ...array_map(static fn (string $e): string => '.'.$e, $constraint->extensions));
+                array_push($accept, ...$constraint->mimeTypes, ...\array_map(static fn (string $e): string => '.'.$e, $constraint->extensions));
             }
         }
 

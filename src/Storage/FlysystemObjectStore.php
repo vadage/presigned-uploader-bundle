@@ -58,7 +58,7 @@ final readonly class FlysystemObjectStore implements ObjectStoreInterface
     public function url(string $key, ?\DateTimeImmutable $expiresAt = null): string
     {
         if (null !== $this->publicUrl) {
-            return rtrim($this->publicUrl, '/').'/'.implode('/', array_map(rawurlencode(...), explode('/', $key)));
+            return rtrim($this->publicUrl, '/').'/'.implode('/', \array_map(rawurlencode(...), explode('/', $key)));
         }
 
         return $this->filesystem->temporaryUrl($key, $expiresAt ?? $this->clock->now()->modify('+5 minutes'));

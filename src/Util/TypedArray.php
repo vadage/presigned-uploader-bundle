@@ -77,7 +77,7 @@ final class TypedArray
      */
     public static function stringList(array $array, string $key): array
     {
-        return array_values(array_map(
+        return array_values(\array_map(
             static fn (mixed $value): string => \is_string($value) ? $value : throw self::invalid($key, 'list<string>'),
             self::array($array, $key),
         ));

@@ -51,7 +51,7 @@ final class PresignedFileValidator extends ConstraintValidator
 
         if ([] !== $constraint->extensions) {
             $extension = strtolower(pathinfo($filename, \PATHINFO_EXTENSION));
-            if (!\in_array($extension, array_map(strtolower(...), $constraint->extensions), true)) {
+            if (!\in_array($extension, \array_map(strtolower(...), $constraint->extensions), true)) {
                 $this->context->buildViolation($constraint->extensionsMessage)
                     ->setParameter('{{ extension }}', $this->formatValue($extension))
                     ->setParameter('{{ extensions }}', $this->formatValues($constraint->extensions))
